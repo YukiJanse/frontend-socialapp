@@ -4,6 +4,7 @@ import {useAuth} from "../context/useAuth";
 import "./Feed.css";
 import "./Wall.css";
 import {API_BASE_URL} from "../config/api.js";
+import CommentList from "./CommentList.jsx";
 
 const Wall = () => {
     const {token, userId: loggedInUserId} = useAuth();
@@ -222,6 +223,7 @@ const Wall = () => {
                         <small className="post-date">
                             {new Date(post.createdAt).toLocaleString()}
                         </small>
+                        <CommentList postId={post?.id}/>
                     </li>
                 ))}
             </ul>

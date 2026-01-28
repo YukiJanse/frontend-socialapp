@@ -3,6 +3,7 @@ import {useAuth} from "../context/useAuth";
 import {Link} from "react-router-dom";
 import "./Feed.css";
 import {API_BASE_URL} from "../config/api.js";
+import CommentList from "./CommentList.jsx";
 
 const Feed = () => {
     const {token, userId} = useAuth();
@@ -66,6 +67,9 @@ const Feed = () => {
                         <small className="post-date">
                             {new Date(post.createdAt).toLocaleString()}
                         </small>
+
+                        {/* comments */}
+                        <CommentList postId={post?.id}/>
                     </li>
                 ))}
             </ul>

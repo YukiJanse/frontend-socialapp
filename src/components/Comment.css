@@ -1,0 +1,58 @@
+/* css */
+/* `src/components/Comments/Comments.css` */
+.comments-wrapper {
+    margin-top: 12px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.comment-form textarea {
+    flex: 1;
+    resize: vertical;
+    padding: 8px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.comment-form button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.comment-item {
+    padding: 8px;
+    border-top: 1px solid #eee;
+}
+
+.comment-meta {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 0.85rem;
+    color: #444;
+}
+
+.comment-date {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.comment-text {
+    margin-top: 6px;
+    white-space: pre-wrap;
+}
