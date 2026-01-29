@@ -26,11 +26,11 @@ export default function CommentList({postId, initialCount = null}) {
     }, [postId]);
 
     // fetch & normalize server responses (array or common wrappers)
-    const fetchComments = async () => {
+    const fetchComments = async (page = 0, size = 100) => {
         if (!postId || !token) return;
         setLoading(true);
         try {
-            const res = await fetch(`${API_BASE_URL}/posts/${postId}/comments`, {
+            const res = await fetch(`${API_BASE_URL}/posts/${postId}/comments?page=${page}&size=${size}`, {
                 headers: {Authorization: `Bearer ${token}`},
             });
             if (!res.ok) throw new Error(`Failed to load comments (${res.status})`);
@@ -59,6 +59,7 @@ export default function CommentList({postId, initialCount = null}) {
             setComments(items);
             setLoaded(true);
             if (count === null) setCount(Array.isArray(items) ? items.length : 0);
+            console.log("API comments:", items);
         } catch (e) {
             console.error("fetchComments error:", e);
             setComments([]);
@@ -83,8 +84,8 @@ export default function CommentList({postId, initialCount = null}) {
         if (willExpand && !loaded && token) fetchComments();
     };
 
-    const handleAdd = (comment) => {
-        setComments((s) => [comment, ...(Array.isArray(s) ? s : [])]);
+    const handleAdd = async () => {
+        await fetchComments(0, 100);
         setLoaded(true);
         setExpanded(true);
         setCount((c) => (typeof c === "number" ? c + 1 : 1));

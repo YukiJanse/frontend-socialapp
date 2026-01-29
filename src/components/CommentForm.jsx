@@ -3,7 +3,7 @@ import {useState} from "react";
 import {useAuth} from "../context/useAuth";
 import {API_BASE_URL} from "../config/api.js";
 
-export default function CommentForm({postId, parentId = null, onAdd, onReplace}) {
+export default function CommentForm({postId, parentId = null, onAdd}) {
     const {token, userId} = useAuth();
     const [text, setText] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -23,7 +23,7 @@ export default function CommentForm({postId, parentId = null, onAdd, onReplace})
             user: {id: userId, displayName: "You"},
             parentId: parentId ?? null,
         };
-        onAdd(optimistic);
+
         setText("");
 
         try {
@@ -36,13 +36,9 @@ export default function CommentForm({postId, parentId = null, onAdd, onReplace})
                 body: JSON.stringify({text: optimistic.text, parentId: optimistic.parentId}),
             });
             if (!res.ok) throw new Error("Failed to post comment");
-            const saved = await res.json();
-            // replace optimistic with saved if callback provided
-            if (typeof onReplace === "function") {
-                onReplace(tempId, saved);
-            } else {
-                // fallback: add saved (may duplicate)
-                onAdd(saved);
+
+            if (typeof onAdd === "function") {
+                await onAdd(); // 引数なしで fetchComments() 実行
             }
         } catch (err) {
             console.error(err);
